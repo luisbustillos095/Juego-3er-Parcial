@@ -11,18 +11,11 @@ public class PuertaCerrada : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (estaAbierta || !other.CompareTag("Player")) return;
-
-        PlayerInventory inventario = other.GetComponent<PlayerInventory>();
-
-        if (inventario != null && inventario.TieneObjeto(objetoRequerido))
+        if (GameManager.instancia != null && GameManager.instancia.TieneObjeto(objetoRequerido))
         {
             AbrirPuerta();
         }
-        else
-        {
-            Debug.Log("Puerta cerrada. Necesitas: " + objetoRequerido);
-        }
+
     }
 
     void AbrirPuerta()

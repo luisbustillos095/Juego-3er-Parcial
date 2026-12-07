@@ -6,6 +6,15 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/piso 1.unity
+    guid: 431f8bd713353174a9a186749bc85d33
+  - enabled: 1
+    path: Assets/Scenes/Piso 2.unity
+    guid: bf2e25de16ae72948ae58245aa326e29
+  - enabled: 1
     path: Assets/Scenes/azotea.unity
     guid: 2cda990e2423bbf4892e6590ba056729
+  - enabled: 1
+    path: Assets/Scenes/baseescene.unity
+    guid: 8ae25d119871688449985b5c8117f2c9
   m_configObjects: {}
