@@ -6,14 +6,11 @@ public class ItemRecogible : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Player"))
+        if (other.CompareTag("Player") && GameManager.instancia != null)
         {
-            PlayerInventory inventario = other.GetComponent<PlayerInventory>();
-            if (inventario != null)
-            {
-                inventario.AgregarObjeto(nombreDelObjeto);
-                Destroy(gameObject);
-            }
+            GameManager.instancia.AgregarObjeto(nombreDelObjeto);
+            Destroy(gameObject);
         }
+
     }
 }
