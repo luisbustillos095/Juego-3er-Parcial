@@ -4,12 +4,10 @@ using TMPro;
 
 public class PuertaCerrada : MonoBehaviour
 {
-    [Header("Configuración de la Puerta")]
     public string objetoRequerido = "Llave_Cuarto1";
     public Collider2D colliderBloqueo;
     public bool destruirPuertaAlAbrir = false;
 
-    [Header("Estilo Novela Gráfica")]
     public GameObject cajaDialogoUI;
     public TMP_Text textoDialogoUI;
     [TextArea(2, 4)]
@@ -55,10 +53,10 @@ public class PuertaCerrada : MonoBehaviour
         if (corrutinaDialogo != null)
             StopCoroutine(corrutinaDialogo);
 
-        corrutinaDialogo = StartCoroutine(EscribirNovelaGrafica(mensaje));
+        corrutinaDialogo = StartCoroutine(panel(mensaje));
     }
 
-    IEnumerator EscribirNovelaGrafica(string mensaje)
+    IEnumerator panel(string mensaje)
     {
         cajaDialogoUI.SetActive(true);
         textoDialogoUI.text = "";
