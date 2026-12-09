@@ -7,9 +7,9 @@ public class ItemRecogible : MonoBehaviour
     [Header("Configuración del Objeto")]
     public string nombreDelObjeto = "Llave_Cuarto1";
 
-    [Header("Estilo Novela Gráfica")]
-    public GameObject cajaDialogoUI;     // Arrastra aquí 'CajaDialogo'
-    public TMP_Text textoDialogoUI;      // Arrastra aquí 'TextoDialogo'
+    [Header("Panel de dialogo")]
+    public GameObject cajaDialogoUI;
+    public TMP_Text textoDialogoUI;
     [TextArea(2, 4)]
     public string mensajeAlRecoger = "Has recogido la Llave del Cuarto 1.";
     public float velocidadEscritura = 0.03f;
@@ -19,7 +19,6 @@ public class ItemRecogible : MonoBehaviour
 
     private void Start()
     {
-        // Si ya la recogiste antes y vuelves a entrar a este piso, desaparece
         if (GameManager.instancia != null && GameManager.instancia.TieneObjeto(nombreDelObjeto))
         {
             gameObject.SetActive(false);
@@ -37,14 +36,12 @@ public class ItemRecogible : MonoBehaviour
             GameManager.instancia.AgregarObjeto(nombreDelObjeto);
         }
 
-        // Oculta visualmente la llave y desactiva su colisión
         SpriteRenderer sprite = GetComponent<SpriteRenderer>();
         if (sprite != null) sprite.enabled = false;
 
         Collider2D col = GetComponent<Collider2D>();
         if (col != null) col.enabled = false;
 
-        // Muestra el texto de novela gráfica y desactiva el objeto al terminar
         if (cajaDialogoUI != null && textoDialogoUI != null)
         {
             StartCoroutine(MostrarDialogoYDesactivar());

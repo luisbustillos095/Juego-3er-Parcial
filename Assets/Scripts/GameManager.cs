@@ -13,7 +13,6 @@ public class GameManager : MonoBehaviour
 
     private void Awake()
     {
-        // Si no existe otro GameManager, este sobrevive entre escenas
         if (instancia == null)
         {
             instancia = this;

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PuntoAparicion : MonoBehaviour
 {
-    [Header("Debe coincidir con 'idDestinoEnOtraEscena' de la escalera")]
+    [Header("El mismo de 'idDestinoEnOtraEscena' de la escalera")]
     public string idEstePunto;
 
     private void Start()
